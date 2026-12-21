@@ -61,3 +61,9 @@ From this source checkout run npm ci. Save complete signed SOL sizing bundles (r
     12 * * * * /usr/bin/node /opt/stakelens-mcp/monitor.mjs /private/history.jsonl --inbox /private/inbox
 
 This only imports existing files. It never requests or pays for reports. Repeated transactions are ignored. Invalid files abort the batch. After an interruption remove a leftover history.jsonl.lock only after checking no importer is running. Keep reports and history outside the repository.
+
+### Run a free buyer session
+
+From a source checkout with Node 22.18+ and npm ci completed, run `node trial.mjs`. The script starts the MCP server over stdio, lists tools and calls only get_sol_sizing_offer on the live service. It reports elapsed milliseconds and the last stage reached. A validated offer confirms terms only. No wallet, purchase or automatic feedback submission is involved.
+
+[Share a redacted evaluation](https://github.com/ER28-BIT/stakelens-mcp/issues/new?template=buyer.yml). Report actual purchases separately from willingness to pay.
