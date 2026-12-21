@@ -1,0 +1,27 @@
+name: Independent buyer evaluation
+description: Share a redacted free trial result and your decision.
+title: "Buyer evaluation • "
+body:
+  - type: markdown
+    attributes:
+      value: Public feedback only. Omit credentials, signed payloads, receipts, addresses and private logs.
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you discover StakeLens?
+      options: [npm, MCP Registry, GitHub, Poolwave, x402 directory, Referral, Other]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Free trial stage and elapsed milliseconds
+      placeholder: validated, 2300 ms
+  - type: dropdown
+    attributes:
+      label: Would you pay 0.05 USDC for a signed SOL sizing report?
+      options: [Yes for a single report, Yes for repeated observations, Need more evidence, Unlikely]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Which task would you use it for and what would block repeat use?
