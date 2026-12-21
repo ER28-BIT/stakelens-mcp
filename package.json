@@ -34,5 +34,9 @@
     "liquidity",
     "usdc"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node cli.mjs --check",
+    "start": "node cli.mjs"
+  }
 }
