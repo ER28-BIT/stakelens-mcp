@@ -49,3 +49,15 @@ Use this entry in .vscode/mcp.json.
 > Use list_research and get_sol_sizing_offer. Explain the price, network, scope and limitations. Stop before signing or redeeming a payment.
 
 Run `node example.mjs` after installation for an SDK example that lists the tools without contacting a wallet. Never commit signed payment files. This repository contains the public client only. No hosted MCP URL or redistribution license is included.
+
+## Independent buyer trial
+
+[Compare outputs](https://stakelens.onrender.com/buyers). Run the free check and compare the result with your own SOL sizing workflow. Record time to first valid challenge, missing fields and whether you would pay for a second observation. A purchase is optional. Share only redacted feedback in Issues.
+
+## Scheduled offline history
+
+From this source checkout run npm ci. Save complete signed SOL sizing bundles (report and paymentReceipt) in a private inbox, renaming completed files to .json. Example hourly crontab with absolute paths to adjust locally
+
+    12 * * * * /usr/bin/node /opt/stakelens-mcp/monitor.mjs /private/history.jsonl --inbox /private/inbox
+
+This only imports existing files. It never requests or pays for reports. Repeated transactions are ignored. Invalid files abort the batch. After an interruption remove a leftover history.jsonl.lock only after checking no importer is running. Keep reports and history outside the repository.
