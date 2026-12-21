@@ -1,0 +1,38 @@
+{
+  "name": "stakelens-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.ER28-BIT/stakelens",
+  "type": "module",
+  "description": "Compare Solana exit quotes and verify signed SOL position sizing reports via x402.",
+  "homepage": "https://stakelens.onrender.com/developers",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "canonicalize": "5.1.0",
+    "zod": "4.6.7"
+  },
+  "bin": {
+    "stakelens-mcp": "cli.mjs"
+  },
+  "files": [
+    "stakelens.mjs",
+    "combined.mjs",
+    "decision.mjs",
+    "public.mjs",
+    "directory.json",
+    "server.json",
+    "evaluate.mjs",
+    "README.md",
+    "cli.mjs"
+  ],
+  "keywords": [
+    "mcp",
+    "solana",
+    "x402",
+    "liquidity",
+    "usdc"
+  ],
+  "license": "UNLICENSED"
+}

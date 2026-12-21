@@ -1,2 +1,51 @@
-# stakelens-mcp
-StakeLens MCP server for Solana exit comparisons and signed SOL position sizing reports via x402.
+# StakeLens MCP
+
+Compare Solana exit quotes for SOL, JitoSOL, JUP and BONK. Inspect a fixed USD 1,000 SOL sizing offer before deciding whether to pay. A sizing report is indicative and excludes execution costs.
+
+## Local setup
+
+Use Node 22.18+ and the [verified download instructions](https://stakelens.onrender.com/developers). Run npm test for the offline check. Configure your MCP client with command node and the absolute path to stakelens.mjs as its only argument. The server communicates over stdio. The published [npm package](https://www.npmjs.com/package/stakelens-mcp/v/1.0.0) runs with `npx -y stakelens-mcp@1.0.0`. Use `npx -y stakelens-mcp@1.0.0 --check` for a local test. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=stakelens).
+
+## Tools and costs
+
+- list_research and preview_request describe scope and example requests.
+- preview_decision and simulate_combined use synthetic inputs.
+- compare_exit queries a public quote service and sends asset and position size.
+- get_sol_sizing_offer fetches a free Solana mainnet challenge.
+- redeem_sol_sizing can submit a real 0.05 USDC authorization. Disabled without STAKELENS_SIGNED_OFFER_FILE. Only configure this for an approved purchase. Keep wallet secrets and signed headers out of prompts. Retry only the same signed file and memo when reconciling an uncertain result.
+
+The client does not hold a wallet. Keep payment access disabled for untrusted agents. The merchant receives the signed authorization, and a settlement exposes wallet and transaction information on Solana. Verify the receipt and check the transaction independently.
+
+[Free synthetic example](https://stakelens-billing.onrender.com/research/v1/sample.json) · [Buyer evaluation](https://stakelens.onrender.com/developers#buyer) · [API](https://stakelens-billing.onrender.com/openapi.json)
+
+## Quick start
+
+Run the offline verification with Node 22.18 or newer.
+
+```sh
+npx -y stakelens-mcp@1.0.0 --check
+```
+
+Expect 18 checks and seven tools. For a source installation run `npm ci --ignore-scripts`, then `node cli.mjs --check`.
+
+### Claude Desktop and Cursor
+
+Merge this server entry into your MCP configuration.
+
+```json
+{"mcpServers":{"stakelens":{"command":"npx","args":["-y","stakelens-mcp@1.0.0"]}}}
+```
+
+### VS Code
+
+Use this entry in .vscode/mcp.json.
+
+```json
+{"servers":{"stakelens":{"type":"stdio","command":"npx","args":["-y","stakelens-mcp@1.0.0"]}}}
+```
+
+### Try a read-only task
+
+> Use list_research and get_sol_sizing_offer. Explain the price, network, scope and limitations. Stop before signing or redeeming a payment.
+
+Run `node example.mjs` after installation for an SDK example that lists the tools without contacting a wallet. Never commit signed payment files. This repository contains the public client only. No hosted MCP URL or redistribution license is included.

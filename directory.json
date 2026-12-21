@@ -1,0 +1,702 @@
+{
+  "version": "poolwave-x402-v1",
+  "mode": "devnet-preview",
+  "mainnet": false,
+  "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+  "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "products": [
+    {
+      "id": "research",
+      "title": "Signed research",
+      "total": 50000,
+      "assets": [
+        "SOL",
+        "JitoSOL",
+        "JUP",
+        "BONK"
+      ],
+      "path": "/research/v1",
+      "note": "Check both venues against your exit cost limit. Includes a signed decision and receipt.",
+      "listingCandidate": true,
+      "requestCount": 1,
+      "availability": "private-devnet",
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "mint": "So11111111111111111111111111111111111111112",
+                "positionUsd": "1000",
+                "maxExitBps": "25"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "mint": {
+                        "type": "string",
+                        "enum": [
+                          "So11111111111111111111111111111111111111112",
+                          "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+                          "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                          "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+                        ]
+                      },
+                      "positionUsd": {
+                        "type": "string",
+                        "description": "Positive finite USD value"
+                      },
+                      "maxExitBps": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]{0,3}|10000)$"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "mint",
+                      "positionUsd",
+                      "maxExitBps"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "queryParams"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cnft",
+      "title": "Comparison + cNFT",
+      "total": 100000,
+      "assets": [
+        "SOL",
+        "JitoSOL"
+      ],
+      "path": "/assessment",
+      "note": "A signed comparison with a queued public devnet mint for the paying wallet. Requires a separate issuer and explicit consent.",
+      "listingCandidate": false,
+      "requestCount": 1,
+      "availability": "local-issuer"
+    },
+    {
+      "id": "depth",
+      "title": "Executable depth",
+      "total": 150000,
+      "assets": [
+        "SOL",
+        "JitoSOL",
+        "JUP",
+        "BONK"
+      ],
+      "path": "/research/v1",
+      "sizes": [
+        1000,
+        5000,
+        10000
+      ],
+      "note": "Three signed checks at $1,000, $5,000 and $10,000. Three separate 0.05 requests. Earlier purchases stand if a later one fails.",
+      "listingCandidate": false,
+      "requestCount": 3,
+      "availability": "client-bundle"
+    },
+    {
+      "id": "gap",
+      "title": "Execution discrepancy",
+      "total": 200000,
+      "assets": [
+        "SOL",
+        "JitoSOL",
+        "JUP",
+        "BONK"
+      ],
+      "path": "/research/v1/discrepancy",
+      "note": "Compare Raydium and Jupiter at 10%, 50% and 100% of the position with one signed report.",
+      "listingCandidate": true,
+      "requestCount": 1,
+      "availability": "private-devnet",
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "mint": "So11111111111111111111111111111111111111112",
+                "positionUsd": "1000",
+                "minGapBps": "50"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "mint": {
+                        "type": "string",
+                        "enum": [
+                          "So11111111111111111111111111111111111111112",
+                          "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+                          "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                          "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+                        ]
+                      },
+                      "positionUsd": {
+                        "type": "string",
+                        "pattern": "^([1-9][0-9]{0,5}|1000000)$"
+                      },
+                      "minGapBps": {
+                        "type": "string",
+                        "pattern": "^([1-9][0-9]{0,3}|10000)$"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "mint",
+                      "positionUsd",
+                      "minGapBps"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "queryParams"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "history",
+      "title": "Historical discrepancy",
+      "total": 500000,
+      "assets": [
+        "SOL",
+        "JitoSOL",
+        "JUP",
+        "BONK"
+      ],
+      "path": "/research/v1/history",
+      "synthetic": true,
+      "end": "2026-12-19T00:00:00.000Z",
+      "note": "Synthetic only. Seven simulated days ending Dec 19, 2026 at 00:00 UTC. Independent of map playback. One report, no subscription.",
+      "listingCandidate": false,
+      "requestCount": 1,
+      "availability": "loopback-synthetic"
+    }
+  ],
+  "examples": [
+    {
+      "version": "poolwave-x402-v1",
+      "product": "research",
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "50000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=So11111111111111111111111111111111111111112&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "8peKsJDHoA385oJFH-fCiw"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "research",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "50000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "vgdh89RUruegmG42wyWJeg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "research",
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "50000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "RLJnoGlUDu2wNZfxNcEksQ"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "research",
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "50000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "D4lWAG_jfYwc4zMA8XPOIg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "cnft",
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-issuer",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "100000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/assessment?mint=So11111111111111111111111111111111111111112&positionUsd=1000&compare=jupiter&attest=cnft",
+          "amount": "100000",
+          "memo": "I1EQJ1h2FgehQri1z4hmsw"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "cnft",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-issuer",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "100000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/assessment?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=1000&compare=jupiter&attest=cnft",
+          "amount": "100000",
+          "memo": "t039XxXNyZhLyOUFoLvHlg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "depth",
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "150000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=So11111111111111111111111111111111111111112&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "8peKsJDHoA385oJFH-fCiw"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=So11111111111111111111111111111111111111112&positionUsd=5000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "W5W3siSQimRvpVQ2MqLQ1g"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=So11111111111111111111111111111111111111112&positionUsd=10000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "tWnNc6ZidZXTEJFxCv_GaQ"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "depth",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "150000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "vgdh89RUruegmG42wyWJeg"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=5000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "oXtcROyrnx6adsTh4nOKWA"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=10000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "pJfpudE__TL7KJ2vB1vIOw"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "depth",
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "150000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "RLJnoGlUDu2wNZfxNcEksQ"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&positionUsd=5000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "Qa8SZjq3AZ8UovczE4JhBg"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&positionUsd=10000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "Z9KNSGZTsF9jO7Ke-mSPgA"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "depth",
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "150000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&positionUsd=1000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "D4lWAG_jfYwc4zMA8XPOIg"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&positionUsd=5000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "1c9IoheoH6BxaKzHbzN6kA"
+        },
+        {
+          "method": "GET",
+          "resource": "/research/v1?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&positionUsd=10000&maxExitBps=25",
+          "amount": "50000",
+          "memo": "UBxIGZCOHZ9YyCT9VrTXGg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "gap",
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "200000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/discrepancy?mint=So11111111111111111111111111111111111111112&positionUsd=1000&minGapBps=50",
+          "amount": "200000",
+          "memo": "SVFfcH1wsYTNcVnApqFutg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "gap",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "200000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/discrepancy?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&positionUsd=1000&minGapBps=50",
+          "amount": "200000",
+          "memo": "1aTtF90Mvgxb7h0mBFb1gQ"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "gap",
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "200000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/discrepancy?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&positionUsd=1000&minGapBps=50",
+          "amount": "200000",
+          "memo": "yNzdv_ecY5wbJk-f_crGAg"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "gap",
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "synthetic": false,
+      "authorized": false,
+      "service": "devnet-research",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "200000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/discrepancy?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&positionUsd=1000&minGapBps=50",
+          "amount": "200000",
+          "memo": "am8ENVXB8thztf-yK7HSAA"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "history",
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "synthetic": true,
+      "authorized": false,
+      "service": "loopback-history",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "500000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/history?mint=So11111111111111111111111111111111111111112&end=2026-12-19T00%3A00%3A00.000Z&digest=abbb25929913724d3a69e5cba59b09abb853202575a2fd278c1fd527a6a1d606",
+          "amount": "500000",
+          "memo": "pJa-ch-wm0Fng4oHgA1GrA"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "history",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "synthetic": true,
+      "authorized": false,
+      "service": "loopback-history",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "500000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/history?mint=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&end=2026-12-19T00%3A00%3A00.000Z&digest=3d0db5d73ab748b7ddae48d71eb18c3c53b24d7e640a7e8cff06cf67930f2bdc",
+          "amount": "500000",
+          "memo": "09ddENO9SEafcNBjP-GyzA"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "history",
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "synthetic": true,
+      "authorized": false,
+      "service": "loopback-history",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "500000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/history?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&end=2026-12-19T00%3A00%3A00.000Z&digest=6ff11226fdf4219ebf75106ed440f6a75d9f5cf4d940b5007f92c4c0aee37062",
+          "amount": "500000",
+          "memo": "5s1Sr49AYLzq3he19GoS-Q"
+        }
+      ]
+    },
+    {
+      "version": "poolwave-x402-v1",
+      "product": "history",
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "synthetic": true,
+      "authorized": false,
+      "service": "loopback-history",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "totalAtomic": "500000",
+      "requests": [
+        {
+          "method": "GET",
+          "resource": "/research/v1/history?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&end=2026-12-19T00%3A00%3A00.000Z&digest=426c7fbcef9c916090c9a206b230436583a882fbc1054c06718d9d2a81c0852f",
+          "amount": "500000",
+          "memo": "p6cWe4b8V9hkQjQcMXjEhg"
+        }
+      ]
+    }
+  ],
+  "checker": "https://poolwave.measuretwice.xyz/check-research.mjs",
+  "usage": "Select the matching local StakeLens devnet service. Paths are relative to that service. No public checkout. Obtain separate buyer consent before any payment or mint.",
+  "name": "StakeLens by Measure Twice LLC",
+  "directoryStatus": "draft-only",
+  "publicPaidResources": [],
+  "x402Version": 2,
+  "scheme": "exact",
+  "unit": "atomic devnet USDC (6 decimals)",
+  "mints": {
+    "SOL": "So11111111111111111111111111111111111111112",
+    "JitoSOL": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+    "JUP": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "BONK": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  "publicAPI": "https://stakelens.onrender.com/openapi.json",
+  "developerGuide": "https://stakelens.onrender.com/developers"
+}

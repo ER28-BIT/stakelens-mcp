@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ER28-BIT/stakelens",
+  "title": "StakeLens",
+  "description": "Compare Solana exit quotes and verify signed SOL position sizing reports via x402.",
+  "websiteUrl": "https://stakelens.onrender.com/developers",
+  "version": "1.0.0",
+  "packages": [
+    {"registryType":"npm","identifier":"stakelens-mcp","version":"1.0.0","transport":{"type":"stdio"}}
+  ]
+}

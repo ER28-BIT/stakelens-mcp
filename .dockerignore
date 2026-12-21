@@ -1,0 +1,8 @@
+*
+!package*.json
+!cli.mjs
+!stakelens.mjs
+!combined.mjs
+!decision.mjs
+!public.mjs
+!directory.json
