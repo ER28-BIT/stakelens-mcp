@@ -2,6 +2,18 @@
 
 Compare Solana exit quotes for SOL, JitoSOL, JUP and BONK. Inspect a fixed USD 1,000 SOL sizing offer before deciding whether to pay. A sizing report is indicative and excludes execution costs.
 
+## Install the Solana exit slippage skill
+
+For compatible coding agents, inspect [the instructions and free preview script](skills/solana-exit-slippage/SKILL.md), then install from this repository:
+
+```sh
+npx skills add ER28-BIT/stakelens-mcp --skill solana-exit-slippage
+```
+
+Try asking “How deep is JitoSOL liquidity for a $40,000 exit? Use the free preview only and show the source and observation time.” The bundled preview uses no wallet. If a modeled percentage would change a decision, inspect the [0.02 USDC sample](https://stakelens-billing.onrender.com/research/v1/public/exit/sample). The sample is synthetic. A live paid request requires separate approval and a compatible x402 client.
+
+[Inspect the x402scan listing](https://www.x402scan.com/server/9b85e2de-d71c-4994-a95a-03a89ad61692) · [Developer quickstart](https://stakelens.onrender.com/developers)
+
 ## Hosted MCP · Streamable HTTP
 
 Connect to `https://stakelens-billing.onrender.com/mcp` without a wallet.
