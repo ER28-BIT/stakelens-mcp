@@ -1,6 +1,12 @@
 # StakeLens MCP
 
 [Run the buyer examples](examples/README.md) for free position previews, spending limits and signed report verification.
+## Verify an existing paid report
+
+[Inspect the offline receipt skill](skills/stakelens-receipt/SKILL.md) for Claude Code, Codex and Cursor. Install it separately from the free preview skill.
+
+    npx skills add ER28-BIT/stakelens-mcp --skill stakelens-receipt
+
 
 Compare Solana exit quotes for SOL, JitoSOL, JUP and BONK. Inspect a fixed USD 1,000 SOL sizing offer before deciding whether to pay. A sizing report is indicative and excludes execution costs.
 
