@@ -1,5 +1,7 @@
 # StakeLens MCP
 
+[Run the buyer examples](examples/README.md) for free position previews, spending limits and signed report verification.
+
 Compare Solana exit quotes for SOL, JitoSOL, JUP and BONK. Inspect a fixed USD 1,000 SOL sizing offer before deciding whether to pay. A sizing report is indicative and excludes execution costs.
 
 ## Install the Solana exit slippage skill
