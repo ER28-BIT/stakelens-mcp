@@ -53,7 +53,7 @@ Run `node monitor-change.mjs 50 5` from this package for half-hourly checks of c
 
 ## Local setup
 
-Use Node 22.18+ and the [verified download instructions](https://stakelens.onrender.com/developers). Run npm test for the offline check. Configure your MCP client with command node and the absolute path to stakelens.mjs as its only argument. The server communicates over stdio. The published [npm package](https://www.npmjs.com/package/stakelens-mcp/v/1.0.1) runs with `npx -y stakelens-mcp@1.0.2`. Use `npx -y stakelens-mcp@1.0.2 --check` for a local test. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=stakelens).
+Use Node 22.18+ and the [verified download instructions](https://stakelens.onrender.com/developers). Run npm test for the offline check. Configure your MCP client with command node and the absolute path to stakelens.mjs as its only argument. The server communicates over stdio. The published [npm package](https://www.npmjs.com/package/stakelens-mcp/v/1.0.2) runs with `npx -y stakelens-mcp@1.0.2`. Use `npx -y stakelens-mcp@1.0.2 --check` for a local test. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=stakelens).
 
 ## Tools and costs
 
