@@ -1,5 +1,15 @@
 # StakeLens MCP
 
+## Monitor SOL liquidity for free
+
+Use Node 24+ to compare consecutive half-hour SOL/USDC observations on Raydium and Orca. Run once without a wallet or payment.
+
+    npx --yes stakelens-purchase-agent@1.0.0 --once
+
+Omit `--once` for a 30-minute loop. Stop with Ctrl+C. The default 50 SOL watch checks for a 5 basis point change in modeled impact relative to a 1 SOL reference. A signal invites you to review an optional signed 24-hour comparison for 0.05 USDC. The report uses full and half position sizes. All results are historical simulations.
+
+[Choose 10, 50 or 100 SOL](https://github.com/ER28-BIT/stakelens-mcp/blob/main/examples/watch.md) · [Buyer package and optional Base spending controls](https://www.npmjs.com/package/stakelens-purchase-agent)
+
 [Run the buyer examples](examples/README.md) for free position previews, spending limits and signed report verification.
 ## Verify an existing paid report
 
