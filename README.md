@@ -30,6 +30,8 @@ Connect to `https://stakelens-billing.onrender.com/mcp` without a wallet.
 | --- | --- | --- |
 | `estimate_exit_slippage` | Liquidity verdict, source and time | 0.02 USDC for a modeled slippage percentage, top-pool metrics and signed receipt |
 | `get_position_sizing_offer` | Payment terms | 0.05 USDC for a timestamped $1,000 SOL sizing report and signed receipt |
+| `get_liquidity_history` | SOL/USDC modeled size impact and coverage | Free |
+| `get_liquidity_change_offer` | Check 10, 50 or 100 SOL | 0.05 USDC for a signed 24-hour comparison when eligible |
 | `preview_tx_exit` | TX/USTX simulated proceeds and unfilled quantity | Free |
 
 For a $40,000 JitoSOL position, call `estimate_exit_slippage` with:
@@ -42,9 +44,16 @@ A free verdict compares position size to reserves. The paid estimate models one 
 
 The local server below has a separate tool set.
 
+## SOL liquidity monitoring
+
+Run `npx -y stakelens-mcp@1.0.2` with Node 22.18+ or connect over Streamable HTTP at https://stakelens-billing.onrender.com/mcp.
+Call `get_liquidity_change_offer` with `{"sizeSol":50}` (10, 50 or 100). Checking is free. A qualifying 24-hour Raydium and Orca comparison costs 0.05 USDC on Solana or Base. Review fresh terms independently before any purchase. The tool never submits payment. Historical simulations cannot guarantee execution.
+
+Run `node monitor-change.mjs 50 5` from this package for half-hourly checks of consecutive free observations. The second argument is the alert threshold in basis points. Add `--once` for a single check. The example only offers a manual checkout link. TX/USTX depth is available through the hosted preview_tx_exit tool.
+
 ## Local setup
 
-Use Node 22.18+ and the [verified download instructions](https://stakelens.onrender.com/developers). Run npm test for the offline check. Configure your MCP client with command node and the absolute path to stakelens.mjs as its only argument. The server communicates over stdio. The published [npm package](https://www.npmjs.com/package/stakelens-mcp/v/1.0.1) runs with `npx -y stakelens-mcp@1.0.1`. Use `npx -y stakelens-mcp@1.0.1 --check` for a local test. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=stakelens).
+Use Node 22.18+ and the [verified download instructions](https://stakelens.onrender.com/developers). Run npm test for the offline check. Configure your MCP client with command node and the absolute path to stakelens.mjs as its only argument. The server communicates over stdio. The published [npm package](https://www.npmjs.com/package/stakelens-mcp/v/1.0.2) runs with `npx -y stakelens-mcp@1.0.2`. Use `npx -y stakelens-mcp@1.0.2 --check` for a local test. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=stakelens).
 
 ## Tools and costs
 
@@ -63,17 +72,17 @@ The client does not hold a wallet. Keep payment access disabled for untrusted ag
 Run the offline verification with Node 22.18 or newer.
 
 ```sh
-npx -y stakelens-mcp@1.0.1 --check
+npx -y stakelens-mcp@1.0.2 --check
 ```
 
-Expect 18 checks and seven tools. For a source installation run `npm ci --ignore-scripts`, then `node cli.mjs --check`.
+Expect 18 checks and eight tools. For a source installation run `npm ci --ignore-scripts`, then `node cli.mjs --check`.
 
 ### Claude Desktop and Cursor
 
 Merge this server entry into your MCP configuration.
 
 ```json
-{"mcpServers":{"stakelens":{"command":"npx","args":["-y","stakelens-mcp@1.0.1"]}}}
+{"mcpServers":{"stakelens":{"command":"npx","args":["-y","stakelens-mcp@1.0.2"]}}}
 ```
 
 ### VS Code
@@ -81,7 +90,7 @@ Merge this server entry into your MCP configuration.
 Use this entry in .vscode/mcp.json.
 
 ```json
-{"servers":{"stakelens":{"type":"stdio","command":"npx","args":["-y","stakelens-mcp@1.0.1"]}}}
+{"servers":{"stakelens":{"type":"stdio","command":"npx","args":["-y","stakelens-mcp@1.0.2"]}}}
 ```
 
 ### Try a read-only task

@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 import canonicalize from 'canonicalize'
 import catalog from './directory.json' with {type:'json'}
 
-const identity={name:'stakelens',version:'1.1.0'}
+const identity={name:'stakelens',version:'1.0.2'}
 const token=z.enum(['SOL','JitoSOL','JUP','BONK'])
 class AgentServer extends McpServer {
  createToolError(message){
@@ -95,10 +95,32 @@ server.registerTool('redeem_sol_sizing',{
  inputSchema:z.strictObject({memo:z.string().regex(/^[A-Za-z0-9_-]{22}$/)}),
  annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:true,openWorldHint:true}
 },args=>redeem(args))
+const changeUrl='https://stakelens-billing.onrender.com/research/v1/public/liquidity-change'
+server.registerTool('get_liquidity_change_offer',{
+ description:'Check SOL/USDC liquidity change over 24h on Raydium and Orca. Free availability or unpaid 0.05 USDC offer. No wallet or payment.',
+ inputSchema:{sizeSol:z.union([z.literal(10),z.literal(50),z.literal(100)])},
+ annotations:{...readOnly,openWorldHint:true}
+},async({sizeSol})=>{
+ const url=changeUrl+'?sizeSol='+sizeSol
+ try{
+  const response=await fetch(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
+  assert.equal(response.headers.get('x-payment-status'),'not_charged')
+  const body=await response.json()
+  if(response.status===200&&body.available===false)return result({paid:false,available:false,url,reason:body.reason})
+  assert.equal(response.status,402)
+  assert.equal(body.sizeSol,sizeSol)
+  assert.equal(body.available,true)
+  const offer=JSON.parse(Buffer.from(response.headers.get('payment-required'),'base64').toString())
+  assert.equal(offer.x402Version,2)
+  assert.equal(offer.resource.url,url)
+  assert.ok(offer.accepts.length&&offer.accepts.every(a=>a.scheme==='exact'&&a.amount==='50000'))
+  return result({paid:false,available:true,sizeSol,url,method:'GET',priceUsdc:'0.05',terms:offer,coverage:body.coverage,asOf:body.asOf})
+ }catch{return {isError:true,...result({paid:false,available:false,reason:'offer_unavailable'})}}
+})
 server.registerTool('list_research',{
  description:'List the live mainnet SOL sizing service and separate devnet preview products offline. No purchases.',
  inputSchema:z.strictObject({}),annotations:readOnly
-},async()=>result({mainnet:true,publicPaidResources:[product],devnet:directory}))
+},async()=>result({mainnet:true,publicPaidResources:[product,{resource:changeUrl+'?sizeSol=50',sizesSol:[10,50,100],priceUsdc:'0.05',method:'GET'}],devnet:directory}))
 server.registerTool('preview_request',{
  description:'Inspect a fixed unsigned devnet example. Does not contact a wallet, issue a mint or authorize a purchase.',
  inputSchema:z.strictObject({symbol:token,product:z.enum(['research','depth','cnft','gap','history'])}),
@@ -164,7 +186,7 @@ export async function compare({symbol,positionUsd},fetcher=fetch){
 }
 
 async function check(live){
- const client=new Client({name:'stakelens-check',version:'1.1.0'})
+ const client=new Client({name:'stakelens-check',version:'1.0.2'})
  const env={}
  for(const key of ['NODE_USE_ENV_PROXY','HTTPS_PROXY','NO_PROXY','NODE_EXTRA_CA_CERTS']){
   if(live&&process.env[key])env[key]=process.env[key]
@@ -173,7 +195,7 @@ async function check(live){
  try{
   await client.connect(transport)
   const names=(await client.listTools()).tools.map(t=>t.name).sort()
-  assert.deepEqual(names,['compare_exit','get_sol_sizing_offer','list_research','preview_decision','preview_request','redeem_sol_sizing','simulate_combined'])
+  assert.deepEqual(names,['compare_exit','get_liquidity_change_offer','get_sol_sizing_offer','list_research','preview_decision','preview_request','redeem_sol_sizing','simulate_combined'])
   const call=(name,args={})=>client.callTool({name,arguments:args})
   const catalogResult=(await call('list_research')).structuredContent
   assert.equal(catalogResult.publicPaidResources[0].resource,resource)
