@@ -1,9 +1,9 @@
 {
   "name": "stakelens-mcp",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "mcpName": "io.github.ER28-BIT/stakelens",
   "type": "module",
-  "description": "Compare Solana exit quotes and verify signed SOL position sizing reports via x402.",
+  "description": "Estimate Solana exit slippage, monitor 24h SOL liquidity changes and preview TX/USTX depth.",
   "homepage": "https://stakelens.onrender.com/developers",
   "engines": {
     "node": ">=22.18.0"
@@ -25,14 +25,24 @@
     "server.json",
     "evaluate.mjs",
     "README.md",
-    "cli.mjs"
+    "cli.mjs",
+    "monitor-change.mjs"
   ],
   "keywords": [
     "mcp",
     "solana",
     "x402",
     "liquidity",
-    "usdc"
+    "usdc",
+    "exit-cost",
+    "slippage",
+    "order-book",
+    "tx-ustx",
+    "liquidity-change",
+    "raydium",
+    "orca",
+    "price-impact",
+    "liquidity-monitoring"
   ],
   "license": "UNLICENSED",
   "scripts": {

@@ -1,11 +1,24 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ER28-BIT/stakelens",
-  "title": "StakeLens",
-  "description": "Compare Solana exit quotes and verify signed SOL position sizing reports via x402.",
+  "title": "StakeLens | Slippage and liquidity history",
+  "description": "Estimate Solana exit slippage, monitor 24h SOL liquidity changes and preview TX/USTX depth.",
   "websiteUrl": "https://stakelens.onrender.com/developers",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "packages": [
-    {"registryType":"npm","identifier":"stakelens-mcp","version":"1.0.0","transport":{"type":"stdio"}}
+    {
+      "registryType": "npm",
+      "identifier": "stakelens-mcp",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://stakelens-billing.onrender.com/mcp"
+    }
   ]
 }
