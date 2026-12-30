@@ -1,4 +1,4 @@
-// Free, read-only watch. Use Node 24+ and stakelens-purchase-agent 1.0.0.
+// Free, read-only watch. Use Node 24+ and stakelens-purchase-agent 1.0.1.
 import { check } from 'stakelens-purchase-agent/monitor-change.mjs'
 import { setTimeout as pause } from 'node:timers/promises'
 const args = process.argv.slice(2)
