@@ -2,7 +2,7 @@
 
 Select your watch size below. This checks both Raydium and Orca for SOL/USDC. No wallet, key or payment is used. Run in a new folder with Node 24+.
 
-    npm install --ignore-scripts stakelens-purchase-agent@1.0.0
+    npm install --ignore-scripts stakelens-purchase-agent@1.0.1
     curl -fsSLo watch.mjs https://raw.githubusercontent.com/ER28-BIT/stakelens-mcp/main/examples/watch.mjs
 
 Inspect [watch.mjs](watch.mjs) before running. The first number is SOL and the second is the trigger in basis points. Choose one command. Stop with Ctrl+C.
