@@ -10,6 +10,8 @@ Read the observation time and limitations. Stop if the verdict is sufficient. Th
 
 ## AgentCash
 
+Discover by task before purchasing: `agentcash search "Solana exit slippage by position size"`. Search results may vary by index. Inspect the [OpenAPI document](https://stakelens-billing.onrender.com/openapi.json), [free SOL/USDC history](https://stakelens-billing.onrender.com/research/v1/public/liquidity-history), or [synthetic exit report](https://stakelens-billing.onrender.com/research/v1/public/exit/sample). Search and inspection are not purchases.
+
 With an existing configured wallet, set URL to the exact printed HTTPS url. Inspect without spending.
 
     agentcash check "$URL" --method GET
