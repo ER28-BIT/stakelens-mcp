@@ -11,6 +11,8 @@ Omit `--once` for a 30-minute loop. Stop with Ctrl+C. The default 50 SOL watch c
 [Choose 10, 50 or 100 SOL](https://github.com/ER28-BIT/stakelens-mcp/blob/main/examples/watch.md) · [Buyer package and optional Base spending controls](https://www.npmjs.com/package/stakelens-purchase-agent)
 
 [Run the buyer examples](examples/README.md) for free position previews, spending limits and signed report verification.
+
+[Before you LP: use your existing payment agent](examples/README.md#before-you-lp-use-your-existing-payment-agent) for a free preview and optional 0.02 USDC exit report using compatible x402 payers, with Ponk and Solaris AI examples.
 ## Verify an existing paid report
 
 [Inspect the offline receipt skill](skills/stakelens-receipt/SKILL.md) for Claude Code, Codex and Cursor. Install it separately from the free preview skill.
