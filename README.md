@@ -1,5 +1,17 @@
 # StakeLens MCP
 
+## Which pool had less impact for 50 SOL?
+
+In this **synthetic 24-hour example**, Raydium starts with lower modeled size impact and Orca finishes lower. Test a parser or trigger a review when the ranking changes. The sample is unsigned and requires no wallet.
+
+[Read the report](https://stakelens-billing.onrender.com/reports/liquidity-change/sample) · [Get free JSON](https://stakelens-billing.onrender.com/research/v1/public/liquidity-change/sample)
+
+    curl -fsS 'https://stakelens-billing.onrender.com/research/v1/public/liquidity-change/sample'
+
+For a current 10, 50 or 100 SOL comparison, inspect the [unpaid x402 offer](https://stakelens-billing.onrender.com/research/v1/public/liquidity-change?sizeSol=50). The signed report costs 0.05 USDC on Base or Solana. Require separate spending approval and verify the receipt. Historical simulations do not guarantee execution.
+
+Run the [Node example](https://github.com/ER28-BIT/stakelens-mcp/blob/main/examples/liquidity-sample.mjs) from a checkout with `node examples/liquidity-sample.mjs`. Use the local MCP tool `get_liquidity_change_offer` with `{"sizeSol":50}` to check availability and terms for free.
+
 ## Monitor SOL liquidity for free
 
 Use Node 24+ to compare consecutive half-hour SOL/USDC observations on Raydium and Orca. Run once without a wallet or payment.

@@ -1,5 +1,7 @@
 # Monitor this position
 
+[Try the free 50 SOL sample](https://stakelens-billing.onrender.com/reports/liquidity-change/sample) or [test the JSON parser](liquidity-sample.mjs) first. Compare each venue’s `baseline.impactBps` and `current.impactBps`. A change in which pool has less modeled impact is one reason to review a fresh report. Sample values are fictional.
+
 Select your watch size below. This checks both Raydium and Orca for SOL/USDC. No wallet, key or payment is used. Run in a new folder with Node 24+.
 
     npm install --ignore-scripts stakelens-purchase-agent@1.0.1
