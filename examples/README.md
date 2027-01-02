@@ -1,5 +1,21 @@
 # Check liquidity before paying
 
+## Discover the available research reports
+
+Start with the [Poolwave agent catalog](https://stakelens-billing.onrender.com/agents.json) (public JSON; no wallet or API key). It lists the unpaid synthetic samples, x402 endpoints, example inputs, indicative USDC prices, and networks. The [x402 manifest](https://stakelens-billing.onrender.com/.well-known/x402.json) and [agent guide](https://stakelens-billing.onrender.com/llms.txt) are also available on the seller origin.
+
+```python
+import json
+from urllib.request import urlopen
+
+with urlopen("https://stakelens-billing.onrender.com/agents.json", timeout=20) as response:
+    catalog = json.load(response)
+for offer in catalog["mainnet"]:
+    print(offer["intent"], offer["priceUSDC"], offer["url"])
+```
+
+This is a read-only inventory, not authorization to pay. Review the free sample and independently validate the exact live x402 challenge, including recipient, USDC asset, network and amount, before requesting explicit spending approval. Use [Poolwave](https://poolwave.measuretwice.xyz/) for the human-facing experience.
+
 Use Python 3.10+ or Node 22+ from this directory. The clients only request a free offer. Both accept a whole USD position size, Solana mint and USDC payment network. Base is a payment option for Solana research.
 
     python3 exit.py 40000 J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn Base
